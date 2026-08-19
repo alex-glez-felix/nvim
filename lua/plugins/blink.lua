@@ -4,7 +4,6 @@ return { -- Autocompletion
     version = "1.*",
     dependencies = {
         -- Snippet Engine
-        "supermaven-inc/supermaven-nvim",
         {
             "L3MON4D3/LuaSnip",
             version = "2.*",
