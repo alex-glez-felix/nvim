@@ -1,0 +1,22 @@
+#!/bin/bash
+# Re-apply the new Omarchy theme in every running Neovim.
+#
+# Nothing inside Neovim watches the theme: lazy.nvim's change detection only
+# stats the spec modules under ~/.config/nvim/lua/plugins/, and the file that
+# actually changes is ~/.local/state/omarchy/current/theme/neovim.lua. So push
+# the reload in over each instance's RPC socket instead of waiting to be polled.
+#
+# Neovim 0.10+ always listens on $XDG_RUNTIME_DIR/nvim.<pid>.<n>.
+
+command -v nvim >/dev/null || exit 0
+
+shopt -s nullglob
+
+for socket in "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/nvim.*; do
+    [[ -S $socket ]] || continue
+    # A stale socket, or an instance busy in a modal prompt, must not hold up the
+    # rest of the theme switch.
+    timeout 2 nvim --server "$socket" --remote-send '<Cmd>OmarchyThemeReload<CR>' >/dev/null 2>&1 &
+done
+
+wait
