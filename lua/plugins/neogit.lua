@@ -2,7 +2,7 @@ return {
     "NeogitOrg/neogit",
     dependencies = {
         "nvim-lua/plenary.nvim", -- required
-        "sindrets/diffview.nvim", -- optional - Diff integration
+        { "esmuellert/codediff.nvim", cmd = "CodeDiff" }, -- diff viewer (VSCode-style)
         "folke/snacks.nvim", -- optional
     },
     keys = {
@@ -15,7 +15,10 @@ return {
     config = function()
         local neogit = require("neogit")
 
-        neogit.setup({})
+        neogit.setup({
+            diff_viewer = "codediff",
+            integrations = { codediff = true },
+        })
 
         vim.keymap.set("n", "<leader>gn", function()
             neogit.open()

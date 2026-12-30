@@ -36,8 +36,9 @@ vim.keymap.set("n", "<leader>Tv", function()
     vim.diagnostic.config({ virtual_lines = new_config })
 end, { desc = "Toggle diagnostic virtual_lines" })
 
--- Undo tree, built into Neovim 0.12 (:h package-undotree)
-vim.cmd.packadd("nvim.undotree")
+-- Optional plugins bundled with Neovim 0.12
+vim.cmd.packadd("nvim.difftool") -- :DiffTool {left} {right}, files or directories
+vim.cmd.packadd("nvim.undotree") -- :Undotree
 vim.keymap.set("n", "<leader>u", function()
     require("undotree").open()
 end, { desc = "Undo tree" })
