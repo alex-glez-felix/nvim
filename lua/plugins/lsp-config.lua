@@ -65,6 +65,13 @@ return {
             -- Replaces the archived tailwind-tools.nvim; with Neovim 0.12 the
             -- class colours come from the server (:h lsp-document_color).
             tailwindcss = {},
+            -- JavaScript / TypeScript (+ React)
+            ts_ls = {},
+            oxlint = {},
+            rust_analyzer = {},
+            bashls = {},
+            dockerls = {},
+            docker_compose_language_service = {},
         }
 
         for name, config in pairs(servers) do
@@ -76,6 +83,7 @@ return {
         local ensure_installed = vim.tbl_keys(servers)
         vim.list_extend(ensure_installed, {
             "stylua", -- Used to format Lua code
+            "shfmt", -- Used to format shell scripts
         })
         require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
