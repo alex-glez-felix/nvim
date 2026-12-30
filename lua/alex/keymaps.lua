@@ -15,11 +15,10 @@ vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" }
 vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
-vim.keymap.set("n", "<leader>y", '"+dpy')
-vim.keymap.set("v", "<leader>y", '"+dpy')
-vim.keymap.set("n", "<leader>Y", '"+dpY')
+vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to clipboard" })
+vim.keymap.set("n", "<leader>Y", '"+Y', { desc = "Yank line to clipboard" })
 
--- Tab navigationo
+-- Tab navigation
 vim.keymap.set("n", "<leader>tt", "<cmd>tabnew<CR>", { desc = "New tab" })
 vim.keymap.set("n", "<leader>tn", "<cmd>tabnext<CR>", { desc = "Next tab" })
 vim.keymap.set("n", "<leader>tp", "<cmd>tabprevious<CR>", { desc = "Previous tab" })
@@ -36,3 +35,9 @@ vim.keymap.set("n", "<leader>Tv", function()
 
     vim.diagnostic.config({ virtual_lines = new_config })
 end, { desc = "Toggle diagnostic virtual_lines" })
+
+-- Undo tree, built into Neovim 0.12 (:h package-undotree)
+vim.cmd.packadd("nvim.undotree")
+vim.keymap.set("n", "<leader>u", function()
+    require("undotree").open()
+end, { desc = "Undo tree" })
