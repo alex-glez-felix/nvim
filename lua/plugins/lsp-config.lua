@@ -67,6 +67,8 @@ return {
             tailwindcss = {},
             -- JavaScript / TypeScript (+ React)
             ts_ls = {},
+            -- Lint fallback when bun isn't installed; with bun, nvim-lint runs
+            -- `bun lint` instead (lua/plugins/lint.lua).
             oxlint = {},
             rust_analyzer = {},
             bashls = {},
@@ -84,10 +86,16 @@ return {
         vim.list_extend(ensure_installed, {
             "stylua", -- Used to format Lua code
             "shfmt", -- Used to format shell scripts
+            "oxfmt", -- JS/TS formatter when bun isn't installed
         })
         require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
         -- Calls vim.lsp.enable() for every server installed through Mason.
-        require("mason-lspconfig").setup({ automatic_enable = true })
+        -- oxlint only runs when bun (and so `bun lint`) is not available.
+        require("mason-lspconfig").setup({
+            automatic_enable = {
+                exclude = vim.fn.executable("bun") == 1 and { "oxlint" } or {},
+            },
+        })
     end,
 }
