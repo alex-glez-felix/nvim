@@ -74,6 +74,9 @@ return {
             bashls = {},
             dockerls = {},
             docker_compose_language_service = {},
+            -- C#: the Roslyn server VS Code's C# extension uses. Needs the .NET
+            -- SDK; loads the .sln/.csproj it finds above the file.
+            roslyn_ls = {},
         }
 
         for name, config in pairs(servers) do
@@ -87,6 +90,7 @@ return {
             "stylua", -- Used to format Lua code
             "shfmt", -- Used to format shell scripts
             "oxfmt", -- JS/TS formatter when bun isn't installed
+            "csharpier", -- C# formatter
         })
         require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 

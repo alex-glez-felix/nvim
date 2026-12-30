@@ -19,6 +19,7 @@ return {
             rust = { "rustfmt", lsp_format = "fallback" },
             sh = { "shfmt" },
             bash = { "shfmt" },
+            cs = { "csharpier" },
             -- `bun fmt` when bun is installed, oxfmt otherwise (first available wins)
             javascript = { "bun_fmt", "oxfmt", stop_after_first = true },
             typescript = { "bun_fmt", "oxfmt", stop_after_first = true },
