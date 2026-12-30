@@ -92,7 +92,10 @@ return {
             "oxfmt", -- JS/TS formatter when bun isn't installed
             "csharpier", -- C# formatter
         })
-        require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
+        require("mason-tool-installer").setup({
+            ensure_installed = ensure_installed,
+            run_on_start = not vim.g.offline,
+        })
 
         -- Calls vim.lsp.enable() for every server installed through Mason.
         -- oxlint only runs when bun (and so `bun lint`) is not available.

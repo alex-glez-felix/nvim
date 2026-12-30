@@ -33,7 +33,9 @@ return {
     lazy = false,
     config = function()
         local ts = require("nvim-treesitter")
-        ts.install(ensure_installed)
+        if not vim.g.offline then
+            ts.install(ensure_installed)
+        end
 
         local available = {}
         for _, lang in ipairs(ts.get_available()) do
@@ -58,7 +60,7 @@ return {
                 end
                 if vim.treesitter.language.add(lang) then
                     attach(args.buf, lang)
-                elseif available[lang] then
+                elseif available[lang] and not vim.g.offline then
                     -- Same as the old `auto_install = true`.
                     ts.install(lang):await(function()
                         vim.schedule(function()
