@@ -39,5 +39,5 @@ RUN nvim --headless "+Lazy! restore" +qa && nvim --headless -c "luafile /tmp/pop
 RUN set -eux; cp -a "$HOME/.config/nvim" config; cp -a "$HOME/.local/share/nvim" data; \
     rm -rf data/mason/staging data/lazy/*/.git/logs; \
     test -f data/lazy/blink.cmp/target/release/libblink_cmp_fuzzy.so; \
-    ls data/lazy/codediff.nvim/libvscode_diff*.so
+    ls data/lazy/codediff.nvim/libvscode_diff*.so data/lazy/codediff.nvim/codediff-watcher_*
 COPY --chown=builder install.sh /bundle/install.sh

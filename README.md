@@ -10,6 +10,29 @@ git clone https://github.com/alex-glez-felix/nvim.git ~/.config/nvim
 nvim   # lazy.nvim bootstraps itself and installs everything on first launch
 ```
 
+## Offline install (no access to GitHub)
+
+On a machine with internet and docker, build a bundle for Ubuntu 24.04 x86_64:
+
+```bash
+offline/build.sh ~/nvim-offline
+```
+
+Copy the resulting `.tar.gz` over, then on the offline machine, as your own user:
+
+```bash
+tar xzf nvim-offline-ubuntu24.04-*.tar.gz
+./nvim-offline-ubuntu24.04-*/install.sh
+```
+
+It carries Neovim, plugins, parsers, language servers, Node, bun, ripgrep, fd,
+lazygit and a Nerd Font. An existing config and data directory are kept as
+`*.bak-<date>`. To update, build a new bundle and run its `install.sh` again.
+
+The installer creates `~/.local/share/nvim/offline`, which makes the config skip
+downloads and update checks. A filetype only gets a parser if it is listed in
+`offline/populate.lua`. C# needs `dotnet-sdk-10.0` and Rust needs its toolchain.
+
 ## Omarchy theme integration
 
 `omarchy theme set <name>` themes the terminal, bar, browser and editor together.

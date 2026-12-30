@@ -13,7 +13,8 @@ git clone -q --no-hardlinks "$here/.." "$ctx/config"
 git -C "$ctx/config" remote set-url origin "$(git -C "$here" remote get-url origin)"
 cp "$here"/{Dockerfile,populate.lua,install.sh} "$ctx/"
 
-# --no-cache: otherwise a rebuild would reuse old plugin and tool downloads.
-docker build --no-cache --platform linux/amd64 -t nvim-offline-build "$ctx"
+# Without --no-cache a rebuild would reuse old plugin and tool downloads. CACHED=1
+# allows that, for quick rebuilds while working on these scripts.
+docker build $([[ -n ${CACHED:-} ]] || echo --no-cache) --platform linux/amd64 -t nvim-offline-build "$ctx"
 docker run --rm nvim-offline-build tar c -C / --transform "s|^bundle|$name|" bundle | gzip -6 > "$out/$name.tar.gz"
 echo "$out/$name.tar.gz ($(du -h "$out/$name.tar.gz" | cut -f1))"

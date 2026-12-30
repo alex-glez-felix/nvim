@@ -39,6 +39,11 @@ end
 -- Native libraries of blink.cmp and codediff.nvim.
 require("lazy").load({ plugins = { "blink.cmp", "neogit" } })
 vim.cmd("CodeDiff install")
+require("codediff.core.installer.watcher").ensure(function(path, err)
+    if not path then
+        die("codediff-watcher: " .. tostring(err))
+    end
+end)
 vim.wait(120000, function()
     return #vim.fn.glob(vim.fn.stdpath("data") .. "/lazy/codediff.nvim/libvscode_diff*.so", false, true) > 0
         and vim.uv.fs_stat(vim.fn.stdpath("data") .. "/lazy/blink.cmp/target/release/version") ~= nil

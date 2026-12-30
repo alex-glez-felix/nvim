@@ -41,3 +41,13 @@ vim.opt.foldmethod = "indent"
 vim.opt.foldlevel = 99
 
 vim.o.winborder = "rounded"
+
+vim.opt.termguicolors = true
+
+-- The compose language server only attaches to this filetype; Neovim detects plain yaml.
+vim.filetype.add({
+    pattern = {
+        [".*/docker%-compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+        [".*/compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+    },
+})
