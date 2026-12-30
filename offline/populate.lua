@@ -27,6 +27,7 @@ vim.cmd("MasonToolsInstallSync")
 -- stylua: ignore
 local tools = {
     "bash-language-server", "csharpier", "docker-compose-language-service", "dockerfile-language-server",
+    "json-lsp", "yaml-language-server",
     "lua-language-server", "oxfmt", "oxlint", "roslyn-language-server", "rust-analyzer", "shfmt", "stylua",
     "tailwindcss-language-server", "typescript-language-server",
 }

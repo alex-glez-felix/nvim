@@ -28,6 +28,7 @@ return {
             json = { "bun_fmt", "oxfmt", stop_after_first = true },
             jsonc = { "bun_fmt", "oxfmt", stop_after_first = true },
             css = { "bun_fmt", "oxfmt", stop_after_first = true },
+            yaml = { "bun_fmt", "oxfmt", stop_after_first = true },
         },
         formatters = {
             -- Bun's built-in formatter. It reads the project's Prettier/oxfmt

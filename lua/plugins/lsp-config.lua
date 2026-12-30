@@ -12,6 +12,8 @@ return {
         -- blink.cmp adds its completion capabilities to every server through
         -- vim.lsp.config("*"), so they need no wiring here.
         "saghen/blink.cmp",
+        -- Catalog of JSON/YAML schemas (package.json, tsconfig, GitHub workflows...)
+        "b0o/SchemaStore.nvim",
     },
     config = function()
         vim.api.nvim_create_autocmd("LspAttach", {
@@ -74,6 +76,24 @@ return {
             bashls = {},
             dockerls = {},
             docker_compose_language_service = {},
+            -- The schemas themselves are downloaded when a file needs one, so
+            -- offline these only check syntax.
+            jsonls = {
+                settings = {
+                    json = {
+                        validate = { enable = true },
+                        schemas = not vim.g.offline and require("schemastore").json.schemas() or nil,
+                    },
+                },
+            },
+            yamlls = {
+                settings = {
+                    yaml = {
+                        schemaStore = { enable = false, url = "" }, -- use SchemaStore.nvim's catalog
+                        schemas = not vim.g.offline and require("schemastore").yaml.schemas() or nil,
+                    },
+                },
+            },
             -- C#: the Roslyn server VS Code's C# extension uses. Needs the .NET
             -- SDK; loads the .sln/.csproj it finds above the file.
             roslyn_ls = {},
